@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { API_BASE_URL } from "../apiConfig";
+import { API_BASE_URL, parseJsonResponse } from "../apiConfig";
 
 function VerifyOTP() {
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ function VerifyOTP() {
         }
       );
 
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
 
       console.log("Verify OTP response:", data);
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { API_BASE_URL } from "../apiConfig";
+import { API_BASE_URL, parseJsonResponse } from "../apiConfig";
 
 function Register() {
   const navigate = useNavigate();
@@ -97,7 +97,7 @@ function Register() {
       );
 
       const data =
-        await response.json();
+        await parseJsonResponse(response);
 
       if (!response.ok) {
         throw new Error(

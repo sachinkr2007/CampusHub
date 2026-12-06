@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_BASE_URL } from "../apiConfig";
+import { API_BASE_URL, parseJsonResponse } from "../apiConfig";
 
 function ResetPassword() {
   const navigate = useNavigate();
@@ -82,7 +82,7 @@ function ResetPassword() {
         }
       );
 
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
 
       console.log("Reset password response:", data);
 

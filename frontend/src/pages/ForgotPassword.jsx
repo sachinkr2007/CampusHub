@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { API_BASE_URL } from "../apiConfig";
+import { API_BASE_URL, parseJsonResponse } from "../apiConfig";
 
 function ForgotPassword() {
   const navigate = useNavigate();
@@ -41,7 +41,7 @@ function ForgotPassword() {
         }
       );
 
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
 
       console.log("Forgot Password Response:", data);
 
